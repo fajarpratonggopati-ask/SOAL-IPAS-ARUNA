@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis IPAS Kelas 3 - Inilah Keluargaku</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js untuk Efek Suara Interaktif -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Nunito & Fredoka untuk tampilan ramah anak & penuh warna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Latar belakang gradasi warna-warni ceria */
+        body {
+            background: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 30%, #FF99AC 60%, #A18CD1 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Pola dekoratif gelembung warna-warni di latar belakang */
+        .bg-bubbles {
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 230, 109, 0.45) 0%, transparent 25%),
+                radial-gradient(circle at 85% 15%, rgba(78, 205, 196, 0.45) 0%, transparent 30%),
+                radial-gradient(circle at 80% 85%, rgba(255, 107, 107, 0.4) 0%, transparent 28%),
+                radial-gradient(circle at 20% 80%, rgba(162, 155, 254, 0.5) 0%, transparent 30%);
+        }
+
+        /* Animasi melayang lembut */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Animasi muncul halus */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #8B5CF6, #EC4899);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-bubbles text-slate-800 antialiased selection:bg-amber-300 selection:text-indigo-950 flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- Container Utama -->
+    <div id="app" class="w-full max-w-4xl mx-auto">
+        
+        <!-- ==================== HALAMAN AWAL (WELCOME SCREEN) ==================== -->
+        <section id="start-screen" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-amber-300 p-6 sm:p-10 text-center animate-pop relative overflow-hidden">
+            <!-- Hiasan Pita Atas Warna-Warni -->
+            <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-rose-500 via-amber-400 via-emerald-400 via-sky-500 to-purple-600"></div>
+
+            <!-- Badge Pelajaran -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-bold text-xs sm:text-sm shadow-md mb-4">
+                <span>📚</span>
+                <span>IPAS SD KELAS 3 • PELAJARAN 3</span>
+            </div>
+
+            <!-- Ilustrasi SVG Ceria Keluarga -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-4 rounded-full bg-gradient-to-tr from-amber-200 via-pink-200 to-sky-200 p-2 shadow-inner flex items-center justify-center animate-float">
+                <span class="text-6xl sm:text-7xl" role="img" aria-label="Keluarga">👨‍👩‍👧‍👦</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl font-bold bg-gradient-to-r from-indigo-600 via-fuchsia-600 to-orange-500 bg-clip-text text-transparent mb-3">
+                Inilah Keluargaku
+            </h1>
+            <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto mb-6 font-medium">
+                Ayo uji pemahamanmu tentang <span class="text-indigo-600 font-bold">Silsilah Keluarga</span>, <span class="text-rose-600 font-bold">Tradisi Nusantara</span>, serta <span class="text-emerald-600 font-bold">Kedudukan & Peran Keluarga</span> lewat 40 soal seru!
+            </p>
+
+            <!-- Kartu Info Materi -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-7 text-left">
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-sky-50 to-indigo-100 border-2 border-indigo-200 shadow-sm">
+                    <div class="text-2xl mb-1">🌳</div>
+                    <h3 class="font-bold text-indigo-900 text-sm sm:text-base">Sejarah & Silsilah</h3>
+                    <p class="text-xs text-indigo-700 mt-0.5">Asal-usul keluarga, panggilan daerah, & urutan keturunan.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-100 border-2 border-orange-200 shadow-sm">
+                    <div class="text-2xl mb-1">🏮</div>
+                    <h3 class="font-bold text-orange-900 text-sm sm:text-base">Tradisi Nusantara</h3>
+                    <p class="text-xs text-orange-700 mt-0.5">Tiwah, Grebeg Syawal, Batombe, Kebo-keboan, & budaya khas.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-100 border-2 border-teal-200 shadow-sm">
+                    <div class="text-2xl mb-1">🏡</div>
+                    <h3 class="font-bold text-teal-900 text-sm sm:text-base">Peran & Kewajiban</h3>
+                    <p class="text-xs text-teal-700 mt-0.5">Keluarga inti, keluarga luas, hak, & tanggung jawab.</p>
+                </div>
+            </div>
+
+            <!-- Input Nama Siswa -->
+            <div class="max-w-md mx-auto mb-6">
+                <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">Masukkan Namamu Sebelum Mulai:</label>
+                <input type="text" id="student-name" placeholder="Contoh: Risa / Adi..." class="w-full px-4 py-3 rounded-2xl border-2 border-purple-300 focus:border-purple-600 focus:ring-4 focus:ring-purple-200 outline-none text-center font-bold text-indigo-950 bg-purple-50/50 transition">
+            </div>
+
+            <!-- Tombol Mulai -->
+            <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-display text-xl font-bold shadow-lg shadow-emerald-500/30 transform hover:-translate-y-1 active:translate-y-0 transition cursor-pointer flex items-center justify-center gap-3 mx-auto">
+                <span>🚀 Mulai Kerjakan 40 Soal</span>
+            </button>
+        </section>
+
+        <!-- ==================== HALAMAN KUIS (QUIZ SCREEN) ==================== -->
+        <section id="quiz-screen" class="hidden animate-pop">
+            <!-- Header Bar Atas -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl border-4 border-sky-300 p-4 sm:p-5 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white font-display font-bold flex items-center justify-center shadow">
+                            <span id="q-number-badge">1</span>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Peserta: <span id="display-name" class="text-indigo-600">Siswa Hebat</span></div>
+                            <div class="font-display font-bold text-slate-800 text-sm sm:text-base">Soal <span id="current-q-num" class="text-fuchsia-600">1</span> dari 40</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Tombol Suara -->
+                        <button id="sound-toggle" onclick="toggleSound()" title="Suara Efek" class="p-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-700 font-bold transition cursor-pointer">
+                            🔊
+                        </button>
+                        <!-- Skor Sementara -->
+                        <div class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-xs sm:text-sm shadow">
+                            ⭐ Benar: <span id="live-score">0</span>
+                        </div>
+                        <!-- Tombol Daftar Nomor Soal -->
+                        <button onclick="toggleNavModal()" class="px-3.5 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold text-xs sm:text-sm transition cursor-pointer flex items-center gap-1">
+                            <span>🔢</span>
+                            <span class="hidden sm:inline">Daftar Soal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar Warna-Warni -->
+                <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden p-0.5">
+                    <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-500 transition-all duration-500" style="width: 2.5%"></div>
+                </div>
+            </div>
+
+            <!-- Kartu Pertanyaan Utama -->
+            <div id="question-card" class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-purple-300 p-5 sm:p-8 relative overflow-hidden">
+                <!-- Kategori Pill -->
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <span id="q-category" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-purple-100 text-purple-700 border border-purple-200">
+                        🌳 Sejarah Keluarga
+                    </span>
+                    <span id="q-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-500">
+                        Belum dijawab
+                    </span>
+                </div>
+
+                <!-- Teks Soal -->
+                <h2 id="q-text" class="text-lg sm:text-2xl font-extrabold text-slate-800 leading-relaxed mb-6">
+                    Memuat pertanyaan...
+                </h2>
+
+                <!-- Pilihan Jawaban (A, B, C, D) -->
+                <div id="options-container" class="grid grid-cols-1 gap-3.5 mb-6">
+                    <!-- Opsi akan dirender melalui JavaScript -->
+                </div>
+
+                <!-- Kotak Penjelasan / Pembahasan (Muncul setelah menjawab) -->
+                <div id="explanation-box" class="hidden rounded-2xl p-4 sm:p-5 mb-6 border-2 transition-all">
+                    <div class="flex items-start gap-3">
+                        <div id="exp-icon" class="text-2xl sm:text-3xl mt-0.5">💡</div>
+                        <div>
+                            <h4 id="exp-title" class="font-display font-bold text-base sm:text-lg mb-1">Pembahasan</h4>
+                            <p id="exp-text" class="text-sm sm:text-base font-medium leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Navigasi Bawah -->
+                <div class="flex items-center justify-between gap-3 pt-4 border-t-2 border-slate-100">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 font-bold text-sm sm:text-base transition cursor-pointer flex items-center gap-2">
+                        <span>⬅️</span>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <button id="next-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/30 transition cursor-pointer flex items-center gap-2">
+                        <span id="next-btn-text">Selanjutnya</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HALAMAN HASIL (RESULT SCREEN) ==================== -->
+        <section id="result-screen" class="hidden bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border-4 border-amber-300 p-6 sm:p-10 text-center animate-pop relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500"></div>
+
+            <div id="result-emoji" class="text-6xl sm:text-7xl mb-3 animate-float">🏆</div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-indigo-900 mb-1">Selamat, <span id="result-name" class="text-fuchsia-600">Siswa</span>!</h2>
+            <p id="result-message" class="text-slate-600 font-semibold text-base sm:text-lg mb-6">Kamu telah menyelesaikan seluruh 40 soal IPAS!</p>
+
+            <!-- Kartu Nilai Akhir -->
+            <div class="max-w-lg mx-auto rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 p-6 text-white shadow-xl mb-6">
+                <div class="text-xs uppercase tracking-widest font-bold text-indigo-100 mb-1">Nilai Akhir Kamu</div>
+                <div id="final-score" class="font-display text-6xl sm:text-7xl font-bold mb-4 drop-shadow">100</div>
+                
+                <div class="grid grid-cols-3 gap-2 bg-white/15 backdrop-blur-sm rounded-2xl p-3 text-sm">
+                    <div>
+                        <div class="text-indigo-100 text-xs">Total Soal</div>
+                        <div class="font-extrabold text-lg">40</div>
+                    </div>
+                    <div class="border-x border-white/20">
+                        <div class="text-emerald-200 text-xs">Benar ✅</div>
+                        <div id="total-correct" class="font-extrabold text-lg text-emerald-300">0</div>
+                    </div>
+                    <div>
+                        <div class="text-rose-200 text-xs">Salah ❌</div>
+                        <div id="total-wrong" class="font-extrabold text-lg text-rose-300">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi Hasil -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <button onclick="restartQuiz()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold shadow-lg transition cursor-pointer flex items-center gap-2">
+                    <span>🔄 Ulangi Kuis</span>
+                </button>
+                <button onclick="toggleReview()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-bold shadow-lg transition cursor-pointer flex items-center gap-2">
+                    <span>📋 Lihat Kunci & Pembahasan</span>
+                </button>
+            </div>
+
+            <!-- Rekap Pembahasan Semua Soal -->
+            <div id="review-section" class="hidden text-left border-t-2 border-slate-200 pt-6">
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <span>📖</span>
+                    <span>Rekap Jawaban & Pembahasan (40 Soal)</span>
+                </h3>
+                <div id="review-list" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+                    <!-- Item rekap dirender via JS -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==================== MODAL DAFTAR NOMOR SOAL ==================== -->
+    <div id="nav-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border-4 border-indigo-300 animate-pop">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-indigo-900">🔢 Navigasi 40 Soal</h3>
+                <button onclick="toggleNavModal()" class="w-9 h-9 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-600 font-bold flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            
+            <!-- Legenda Warna -->
+            <div class="flex flex-wrap gap-3 text-xs font-bold mb-4 bg-slate-50 p-3 rounded-2xl">
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Benar</span>
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span> Salah</span>
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Sedang Dibuka</span>
+                <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> Belum Dijawab</span>
+            </div>
+
+            <!-- Grid Nomor 1 - 40 -->
+            <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-8 gap-2 max-h-72 overflow-y-auto p-1">
+                <!-- Tombol nomor dirender via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI SELESAI ==================== -->
+    <div id="finish-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border-4 border-amber-300 animate-pop">
+            <div class="text-5xl mb-3">🎯</div>
+            <h3 class="font-display text-2xl font-bold text-slate-800 mb-2">Selesaikan Kuis Sekarang?</h3>
+            <p id="finish-modal-msg" class="text-slate-600 text-sm sm:text-base font-medium mb-6">
+                Pastikan kamu sudah memeriksa jawabanmu sebelum melihat nilai akhir!
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="closeFinishModal()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold cursor-pointer">
+                    Periksa Lagi
+                </button>
+                <button onclick="showResults()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold shadow-lg cursor-pointer">
+                    Lihat Nilai 🏆
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== BANK 40 SOAL IPAS PELAJARAN 3: INILAH KELUARGAKU ====================
+        const quizData = [
+            // --- BAGIAN 1: SEJARAH & SILSILAH KELUARGA (Soal 1 - 14) ---
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Cerita tentang kejadian atau peristiwa masa lalu yang pernah dialami oleh keluarga disebut ....",
+                options: ["dongeng keluarga", "sejarah keluarga", "aturan rumah", "rencana masa depan"],
+                answer: 1,
+                explanation: "Sejarah keluarga adalah cerita tentang kejadian di masa lalu yang pernah dialami keluarga, termasuk asal-usul dan kebiasaannya."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Bagan asal-usul atau garis keturunan suatu keluarga dikenal juga dengan istilah ....",
+                options: ["susur galur", "gotong royong", "kearifan lokal", "tata tertib"],
+                answer: 0,
+                explanation: "Silsilah keluarga merupakan bagan garis keturunan yang memiliki istilah lain yaitu susur galur."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Ayah dari ayah atau ibu kita di dalam silsilah keluarga disebut ....",
+                options: ["paman", "sepupu", "kakek", "keponakan"],
+                answer: 2,
+                explanation: "Orang tua laki-laki dari ayah atau ibu kita dipanggil kakek (atau eyang kakung / aki)."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Ibu dari ayah atau ibu kita di dalam silsilah keluarga disebut ....",
+                options: ["nenek", "tante", "bibi", "kakak"],
+                answer: 0,
+                explanation: "Orang tua perempuan dari ayah atau ibu kita dipanggil nenek (atau eyang putri / nini)."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Hubungan kekerabatan antara kakak dan adik yang lahir dari orang tua yang sama disebut ....",
+                options: ["saudara sepupu", "saudara kandung", "tetangga dekat", "sahabat karib"],
+                answer: 1,
+                explanation: "Kakak dan adik yang memiliki ayah dan ibu yang sama disebut saudara kandung."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Dalam silsilah keluarga Risa, Paman Yana dan Tante Tiwi memiliki seorang anak perempuan bernama Tina. Hubungan antara Risa dan Tina adalah ....",
+                options: ["saudara kandung", "keponakan", "saudara sepupu", "bibi dan keponakan"],
+                answer: 2,
+                explanation: "Anak dari paman dan tante (bibi) disebut saudara sepupu."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Berdasarkan bagan silsilah keluarga Risa, orang tua dari Pak Tomo bernama ....",
+                options: ["Kakek Salam dan Nenek Rini", "Kakek Yama dan Nenek Sita", "Paman Yana dan Tante Tiwi", "Paman Danu dan Tante Maya"],
+                answer: 1,
+                explanation: "Dalam bacaan silsilah keluarga Risa, Pak Tomo memiliki orang tua bernama Kakek Yama dan Nenek Sita."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Keluarga Bu Nani berasal dari suku Sunda. Oleh karena itu, Risa memanggil kakek dan nenek dari pihak ibu dengan sebutan ....",
+                options: ["Eyang Kakung dan Eyang Putri", "Opa dan Oma", "Aki dan Nini", "Atuk dan Nenek"],
+                answer: 2,
+                explanation: "Dalam tradisi keluarga suku Sunda, kakek dipanggil 'Aki' dan nenek dipanggil 'Nini'."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Keluarga Pak Tomo berasal dari suku Jawa, sehingga Risa memanggil kakek dan nenek dari pihak ayah dengan sebutan ....",
+                options: ["Aki dan Nini", "Eyang Kakung dan Eyang Putri", "Abah dan Ambu", "Tulang dan Nantulang"],
+                answer: 1,
+                explanation: "Dalam tradisi keluarga suku Jawa, kakek dipanggil 'Eyang Kakung' dan nenek dipanggil 'Eyang Putri'."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Urutan garis keturunan ke bawah dalam bahasa Indonesia setelah anak dan cucu adalah ....",
+                options: ["cicit", "buyut", "moyang", "anggas"],
+                answer: 0,
+                explanation: "Urutan keturunan ke bawah dalam bahasa Indonesia dimulai dari: anak → cucu → cicit → piut → anggas."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Pada tabel istilah silsilah keturunan suku Jawa, sebutan untuk 'cucu' adalah ....",
+                options: ["incu", "putu", "buyut", "wareng"],
+                answer: 1,
+                explanation: "Dalam istilah silsilah suku Jawa, anak disebut anak, cucu disebut 'putu', dan cicit disebut buyut."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Pada tabel istilah silsilah keturunan suku Sunda, sebutan untuk 'cucu' adalah ....",
+                options: ["putu", "bao", "incu", "canggah"],
+                answer: 2,
+                explanation: "Dalam istilah silsilah suku Sunda, urutan keturunan ke bawah adalah anak → incu (cucu) → buyut → bao."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Di daerah Jawa Barat, panggilan yang biasa digunakan untuk menyapa kakak perempuan adalah ....",
+                options: ["Uni", "Teteh", "Mbak", "Ceuceu"],
+                answer: 1,
+                explanation: "Di Jawa Barat kakak perempuan dipanggil 'Teteh', sedangkan di Sumatra Barat dipanggil 'Uni'."
+            },
+            {
+                category: "🌳 Sejarah & Silsilah",
+                color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+                question: "Jika kamu berkunjung ke Sumatra Barat, panggilan untuk kakak perempuan di daerah tersebut adalah ....",
+                options: ["Teteh", "Nini", "Uni", "Uti"],
+                answer: 2,
+                explanation: "Di Sumatra Barat, panggilan hormat untuk kakak perempuan adalah 'Uni'."
+            },
+
+            // --- BAGIAN 2: TRADISI KELUARGA & MASYARAKAT NUSANTARA (Soal 15 - 27) ---
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Kebiasaan baik yang dilakukan bersama keluarga secara turun-temurun dari nenek moyang disebut ....",
+                options: ["tradisi keluarga", "hobi pribadi", "peraturan sekolah", "tugas harian"],
+                answer: 0,
+                explanation: "Tradisi adalah kebiasaan atau adat istiadat yang diwariskan dan dilakukan secara turun-temurun."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Berikut ini yang merupakan contoh tradisi baik dalam keluarga saat merayakan hari raya adalah ....",
+                options: ["bermain game online seharian", "mudik ke kampung halaman", "tidur hingga siang hari", "bertengkar dengan saudara"],
+                answer: 1,
+                explanation: "Mudik ke kampung halaman untuk bersilaturahmi dengan kakek dan nenek saat hari raya adalah contoh tradisi keluarga."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Perhatikan gambar Risa yang sedang menunduk dan menyalami tangan ibunya sebelum berangkat sekolah. Sikap Risa mencerminkan kebiasaan baik berupa ....",
+                options: ["berpamitan dan bersikap sopan", "meminta uang jajan tambahan", "menolak pergi ke sekolah", "bermain bersama teman"],
+                answer: 0,
+                explanation: "Memberi salam dan mencium tangan orang tua saat hendak pergi merupakan kebiasaan sopan santun dalam keluarga."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Tradisi Tiwah merupakan rangkaian akhir upacara kematian dalam kepercayaan Hindu Kaharingan yang berasal dari daerah ....",
+                options: ["Jawa Tengah", "Kalimantan Tengah", "Sumatra Barat", "Sulawesi Selatan"],
+                answer: 1,
+                explanation: "Tradisi Tiwah berasal dari Kalimantan Tengah dan dilakukan oleh masyarakat suku Dayak."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Tujuan masyarakat suku Dayak melaksanakan Tradisi Tiwah adalah untuk mengantarkan arwah leluhur serta agar ....",
+                options: ["mendapat hadiah dari wisatawan", "kesialan pada keluarga yang ditinggal hilang", "panen padi segera dimulai", "rumah adat cepat selesai dibangun"],
+                answer: 1,
+                explanation: "Tradisi Tiwah dilakukan untuk mengantarkan arwah dan membuang kesialan bagi keluarga yang ditinggalkan."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Tradisi Grebeg Syawal digelar oleh Keraton Yogyakarta sebagai wujud rasa syukur kepada Tuhan setelah merayakan ....",
+                options: ["Tahun Baru Masehi", "Hari Raya Nyepi", "Hari Raya Idulfitri", "Hari Kemerdekaan"],
+                answer: 2,
+                explanation: "Grebeg Syawal dilaksanakan oleh Keraton Yogyakarta setelah Hari Raya Idulfitri."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Dalam tradisi Grebeg Syawal di Yogyakarta, makanan dan hasil bumi yang disusun menjulang tinggi dan diarak untuk dibagikan kepada warga disebut ....",
+                options: ["tumpeng mini", "gunungan", "sesajen", "hantaran"],
+                answer: 1,
+                explanation: "Hasil bumi dan makanan dalam Grebeg Syawal disusun menyerupai gunung sehingga disebut 'gunungan'."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Tradisi berbalas pantun sambil bernyanyi dan menari saat acara gotong royong membangun rumah di Sumatra Barat disebut ....",
+                options: ["Batombe", "Sekaten", "Ngaben", "Karapan Sapi"],
+                answer: 0,
+                explanation: "Batombe adalah tradisi berbalas pantun dari Sumatra Barat untuk menghibur warga yang bergotong royong membangun rumah."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Tradisi unik Kebo-keboan di mana kaum laki-laki berdandan menyerupai kerbau dan berkeliling desa berasal dari daerah ....",
+                options: ["Banyuwangi, Jawa Timur", "Padang, Sumatra Barat", "Bantul, Yogyakarta", "Palangkaraya, Kalimantan Tengah"],
+                answer: 0,
+                explanation: "Tradisi Kebo-keboan banyak dilakukan oleh masyarakat Jawa Timur, khususnya di Kabupaten Banyuwangi."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Masyarakat Banyuwangi melaksanakan tradisi Kebo-keboan sebagai ungkapan syukur dan harapan kepada Tuhan untuk ....",
+                options: ["memenangkan perlombaan desa", "memohon hujan dan hasil panen yang melimpah", "menyambut tamu dari luar negeri", "merayakan ulang tahun kota"],
+                answer: 1,
+                explanation: "Kebo-keboan dilakukan untuk memohon turunnya hujan dan hasil panen yang melimpah agar alam tetap subur."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Tari tradisional yang terkenal dengan gerakan tangan yang kompak dan cepat dari provinsi Aceh adalah ....",
+                options: ["Tari Kecak", "Tari Piring", "Tari Saman", "Tari Jaipong"],
+                answer: 2,
+                explanation: "Tari Saman adalah tarian tradisional yang berasal dari Aceh."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Rumah adat yang memiliki bentuk atap melengkung runcing menyerupai tanduk kerbau dari Sumatra Barat adalah ....",
+                options: ["Rumah Joglo", "Rumah Gadang", "Rumah Honai", "Rumah Tongkonan"],
+                answer: 1,
+                explanation: "Rumah Gadang merupakan rumah adat khas masyarakat Minangkabau di Sumatra Barat."
+            },
+            {
+                category: "🏮 Tradisi & Budaya",
+                color: "bg-amber-100 text-amber-800 border-amber-200",
+                question: "Makanan khas Indonesia yang terbuat dari olahan sagu dan berasal dari daerah Papua serta Maluku adalah ....",
+                options: ["Rendang", "Papeda", "Nasi Uduk", "Gudeg"],
+                answer: 1,
+                explanation: "Papeda adalah makanan pokok berupa bubur sagu khas masyarakat Papua dan Maluku."
+            },
+
+            // --- BAGIAN 3: KEDUDUKAN, PERAN, HAK & KEWAJIBAN KELUARGA (Soal 28 - 40) ---
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Keluarga yang hanya terdiri atas ayah, ibu, dan anak-anak disebut sebagai ....",
+                options: ["keluarga besar", "keluarga luas", "keluarga inti", "keluarga berencana"],
+                answer: 2,
+                explanation: "Keluarga inti adalah keluarga kecil yang terdiri dari ayah, ibu, dan anak."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Di rumah Risa tinggal ayah, ibu, Risa, Adi, Eyang Yama, Eyang Sita, Tante Dewi, dan Bibi Sri. Gabungan keluarga inti ditambah anggota keluarga lain tersebut disebut ....",
+                options: ["keluarga inti", "keluarga luas", "keluarga tunggal", "warga sekolah"],
+                answer: 1,
+                explanation: "Keluarga luas adalah keluarga yang terdiri atas keluarga inti ditambah anggota keluarga lain seperti kakek, nenek, paman, bibi, sepupu, atau pembantu."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Posisi atau status yang dimiliki seseorang di dalam sebuah keluarga disebut ....",
+                options: ["peran", "kewajiban", "kedudukan", "kebiasaan"],
+                answer: 2,
+                explanation: "Kedudukan adalah posisi seseorang di dalam keluarga (misalnya sebagai ayah, ibu, kakak, atau adik)."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Tugas dan tanggung jawab yang harus dilaksanakan seseorang sesuai dengan kedudukannya disebut ....",
+                options: ["peran", "silsilah", "tradisi", "hadiah"],
+                answer: 0,
+                explanation: "Peran adalah tugas yang harus dilakukan seseorang sesuai dengan kedudukannya di dalam keluarga."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Pak Ardi bekerja dengan giat setiap hari untuk mencukupi kebutuhan keluarganya. Kedudukan Pak Ardi di dalam keluarga adalah sebagai ....",
+                options: ["anak sulung", "kepala keluarga", "pengurus rumah tangga", "anggota masyarakat"],
+                answer: 1,
+                explanation: "Ayah berkedudukan sebagai kepala keluarga yang bertanggung jawab mencari nafkah dan melindungi keluarga."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Sebagai pendamping keluarga dan ibu rumah tangga, peran utama seorang ibu di rumah adalah ....",
+                options: ["mengurus keluarga dan rumah tangga", "membiarkan anak bermain sepanjang hari", "menghabiskan uang belanja", "menyerahkan semua tugas kepada anak"],
+                answer: 0,
+                explanation: "Ibu berperan sebagai pendamping keluarga yang bertugas mengurus keperluan keluarga, mendidik anak, dan mengatur rumah tangga."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Risa adalah anak pertama dari Pak Tomo dan Bu Nani. Sebutan untuk anak pertama di dalam sebuah keluarga adalah ....",
+                options: ["anak bungsu", "anak tunggal", "anak sulung", "anak tengah"],
+                answer: 2,
+                explanation: "Anak pertama dalam suatu keluarga disebut anak sulung."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Adi adalah anak terakhir dalam keluarga Pak Tomo. Sebutan untuk anak terakhir di dalam keluarga adalah ....",
+                options: ["anak sulung", "anak bungsu", "anak kembar", "anak angkat"],
+                answer: 1,
+                explanation: "Anak terakhir dalam suatu keluarga disebut anak bungsu."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Tugas dan kewajiban utama seorang anak ketika berada di rumah adalah ....",
+                options: ["mencari nafkah untuk keluarga", "memimpin rapat keluarga", "belajar dengan rajin dan membantu orang tua", "mengatur keuangan rumah tangga"],
+                answer: 2,
+                explanation: "Kewajiban utama anak adalah belajar dengan rajin, mematuhi nasihat orang tua, serta membantu pekerjaan ringan di rumah."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Setelah melaksanakan kewajiban belajar dan membantu orang tua dengan baik, anak berhak untuk mendapatkan ....",
+                options: ["hukuman berat", "kasih sayang orang tua", "pekerjaan kantor", "tugas tambahan"],
+                answer: 1,
+                explanation: "Sebagai imbalan setelah melaksanakan kewajiban, anak berhak mendapatkan kasih sayang, perhatian, dan perlindungan dari orang tua."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Dimas ingin pergi bermain, tetapi Ayah memintanya menjaga adik sebentar. Sikap yang paling tepat dilakukan Dimas adalah ....",
+                options: ["menolak dan tetap lari bermain", "membantu menjaga adik terlebih dahulu dengan senang hati", "pergi diam-diam tanpa pamit", "marah kepada adik"],
+                answer: 1,
+                explanation: "Sebagai kakak, membantu orang tua menjaga adik merupakan wujud tanggung jawab dan kasih sayang dalam keluarga."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Setiap keluarga dan daerah memiliki tradisi yang berbeda-beda. Sikap kita yang tepat terhadap perbedaan tradisi tersebut adalah ....",
+                options: ["mengejek tradisi keluarga lain", "saling menghargai dan menghormati perbedaan", "memaksa orang lain mengikuti tradisi kita", "menjauhi teman yang berbeda suku"],
+                answer: 1,
+                explanation: "Menghargai perbedaan tradisi dan kebiasaan adalah kunci hidup rukun dan bertoleransi di masyarakat."
+            },
+            {
+                category: "🏡 Peran Keluarga",
+                color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+                question: "Apabila seluruh anggota keluarga mau bekerja sama dan berbagi tugas membersihkan rumah, maka pekerjaan rumah akan terasa ....",
+                options: ["semakin berat dan lama", "membosankan dan melelahkan", "lebih ringan dan cepat selesai", "berantakan kembali"],
+                answer: 2,
+                explanation: "Berbagi tugas dengan anggota keluarga membuat pekerjaan rumah menjadi lebih ringan, cepat selesai, dan mempererat kebersamaan."
+            }
+        ];
+
+        // ==================== STATE APLIKASI ====================
+        let currentIdx = 0;
+        let userAnswers = new Array(quizData.length).fill(null); // Menyimpan indeks jawaban user
+        let studentName = "Siswa Hebat";
+        let soundEnabled = true;
+        let synth = null;
+
+        // Warna-warni badge huruf opsi A, B, C, D
+        const optionColors = [
+            { letter: "A", bg: "from-rose-500 to-pink-600", border: "border-rose-200 hover:border-rose-400", light: "bg-rose-50" },
+            { letter: "B", bg: "from-amber-400 to-orange-500", border: "border-amber-200 hover:border-amber-400", light: "bg-amber-50" },
+            { letter: "C", bg: "from-emerald-400 to-teal-600", border: "border-emerald-200 hover:border-emerald-400", light: "bg-emerald-50" },
+            { letter: "D", bg: "from-sky-500 to-indigo-600", border: "border-sky-200 hover:border-sky-400", light: "bg-sky-50" }
+        ];
+
+        // ==================== EFEK SUARA (TONE.JS) ====================
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (!synth) {
+                    synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                    synth.volume.value = -8;
+                }
+                const now = Tone.now();
+                if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n", now);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["E4", "Eb4"], "16n", now);
+                } else if (type === 'click') {
+                    synth.triggerAttackRelease(["G4"], "32n", now);
+                } else if (type === 'finish') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n", now);
+                }
+            } catch (e) {
+                // Abaikan jika browser memblokir audio sebelum interaksi
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-toggle');
+            btn.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) playSound('click');
+        }
+
+        // ==================== KONTROL ALUR KUIS ====================
+        function startQuiz() {
+            const inputName = document.getElementById('student-name').value.trim();
+            if (inputName) {
+                studentName = inputName;
+            }
+            document.getElementById('display-name').textContent = studentName;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            playSound('click');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = quizData[currentIdx];
+            const userChoice = userAnswers[currentIdx];
+            const isAnswered = userChoice !== null;
+
+            // Update Header & Progress
+            document.getElementById('q-number-badge').textContent = currentIdx + 1;
+            document.getElementById('current-q-num').textContent = currentIdx + 1;
+            const progressPercent = ((currentIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Update Skor Benar Sementara
+            const correctCount = userAnswers.reduce((acc, ans, idx) => {
+                return acc + (ans === quizData[idx].answer ? 1 : 0);
+            }, 0);
+            document.getElementById('live-score').textContent = correctCount;
+
+            // Update Kategori & Status
+            const catEl = document.getElementById('q-category');
+            catEl.textContent = q.category;
+            catEl.className = `inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide border ${q.color}`;
+
+            const statusEl = document.getElementById('q-status-badge');
+            if (!isAnswered) {
+                statusEl.textContent = "Pilih salah satu jawaban";
+                statusEl.className = "text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700";
+            } else if (userChoice === q.answer) {
+                statusEl.textContent = "✅ Jawaban Benar!";
+                statusEl.className = "text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700";
+            } else {
+                statusEl.textContent = "❌ Kurang Tepat";
+                statusEl.className = "text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700";
+            }
+
+            // Update Teks Soal
+            document.getElementById('q-text').textContent = `${currentIdx + 1}. ${q.question}`;
+
+            // Render Opsi Jawaban
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const style = optionColors[idx];
+                const btn = document.createElement('button');
+                
+                let cardClasses = `w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 font-bold text-sm sm:text-base `;
+                let badgeClasses = `w-10 h-10 rounded-xl bg-gradient-to-br ${style.bg} text-white font-display font-bold flex items-center justify-center shrink-0 shadow-sm `;
+
+                if (!isAnswered) {
+                    cardClasses += `bg-white ${style.border} hover:shadow-md hover:-translate-y-0.5 cursor-pointer text-slate-700`;
+                } else {
+                    btn.disabled = true;
+                    if (idx === q.answer) {
+                        // Jawaban yang benar selalu disorot hijau
+                        cardClasses += `bg-emerald-50 border-emerald-500 text-emerald-950 shadow-md ring-2 ring-emerald-300`;
+                        badgeClasses = `w-10 h-10 rounded-xl bg-emerald-500 text-white font-display font-bold flex items-center justify-center shrink-0`;
+                    } else if (idx === userChoice && userChoice !== q.answer) {
+                        // Jawaban salah yang dipilih user disorot merah
+                        cardClasses += `bg-rose-50 border-rose-500 text-rose-950`;
+                        badgeClasses = `w-10 h-10 rounded-xl bg-rose-500 text-white font-display font-bold flex items-center justify-center shrink-0`;
+                    } else {
+                        cardClasses += `bg-slate-50 border-slate-200 text-slate-400 opacity-75`;
+                    }
+                }
+
+                btn.className = cardClasses;
+                btn.onclick = () => selectAnswer(idx);
+
+                let statusIcon = '';
+                if (isAnswered) {
+                    if (idx === q.answer) statusIcon = '<span class="ml-auto text-xl">✅</span>';
+                    else if (idx === userChoice) statusIcon = '<span class="ml-auto text-xl">❌</span>';
+                }
+
+                btn.innerHTML = `
+                    <span class="${badgeClasses}">${style.letter}</span>
+                    <span class="leading-snug">${optText}</span>
+                    ${statusIcon}
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Tampilkan Pembahasan Jika Sudah Dijawab
+            const expBox = document.getElementById('explanation-box');
+            if (isAnswered) {
+                expBox.classList.remove('hidden');
+                const isCorrect = userChoice === q.answer;
+                expBox.className = `rounded-2xl p-4 sm:p-5 mb-6 border-2 animate-pop ${
+                    isCorrect 
+                    ? 'bg-emerald-50/90 border-emerald-300 text-emerald-900' 
+                    : 'bg-amber-50/90 border-amber-300 text-amber-950'
+                }`;
+                document.getElementById('exp-icon').textContent = isCorrect ? '🎉' : '💡';
+                document.getElementById('exp-title').textContent = isCorrect 
+                    ? 'Hebat! Jawabanmu Benar!' 
+                    : `Ups! Jawaban yang benar adalah ${optionColors[q.answer].letter}`;
+                document.getElementById('exp-text').textContent = q.explanation;
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Update Tombol Navigasi Bawah
+            document.getElementById('prev-btn').disabled = currentIdx === 0;
+            const nextBtnText = document.getElementById('next-btn-text');
+            if (currentIdx === quizData.length - 1) {
+                nextBtnText.textContent = "Selesai & Lihat Nilai 🏆";
+            } else {
+                nextBtnText.textContent = "Selanjutnya";
+            }
+        }
+
+        function selectAnswer(choiceIdx) {
+            if (userAnswers[currentIdx] !== null) return; // Cegah ganti jawaban setelah terkunci
+            userAnswers[currentIdx] = choiceIdx;
+            
+            if (choiceIdx === quizData[currentIdx].answer) {
+                playSound('correct');
+            } else {
+                playSound('wrong');
+            }
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                playSound('click');
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIdx < quizData.length - 1) {
+                currentIdx++;
+                playSound('click');
+                renderQuestion();
+            } else {
+                // Cek apakah ada soal yang belum dijawab
+                const unansweredCount = userAnswers.filter(a => a === null).length;
+                const msgEl = document.getElementById('finish-modal-msg');
+                if (unansweredCount > 0) {
+                    msgEl.innerHTML = `Masih ada <span class="text-rose-600 font-extrabold">${unansweredCount} soal</span> yang belum kamu jawab. Yakin ingin mengakhiri kuis sekarang?`;
+                } else {
+                    msgEl.textContent = "Semua 40 soal sudah kamu jawab! Yuk lihat nilai akhirmu sekarang.";
+                }
+                document.getElementById('finish-modal').classList.remove('hidden');
+            }
+        }
+
+        // ==================== MODAL NAVIGASI NOMOR ====================
+        function toggleNavModal() {
+            const modal = document.getElementById('nav-modal');
+            if (modal.classList.contains('hidden')) {
+                renderNavGrid();
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById('nav-grid');
+            grid.innerHTML = '';
+            quizData.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                const ans = userAnswers[idx];
+                let btnClass = "h-10 rounded-xl font-bold text-sm transition cursor-pointer flex items-center justify-center ";
+
+                if (idx === currentIdx) {
+                    btnClass += "bg-amber-400 text-slate-900 ring-2 ring-amber-600 shadow";
+                } else if (ans === null) {
+                    btnClass += "bg-slate-100 hover:bg-slate-200 text-slate-600";
+                } else if (ans === q.answer) {
+                    btnClass += "bg-emerald-500 text-white shadow-sm";
+                } else {
+                    btnClass += "bg-rose-500 text-white shadow-sm";
+                }
+
+                btn.className = btnClass;
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    currentIdx = idx;
+                    toggleNavModal();
+                    playSound('click');
+                    renderQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function closeFinishModal() {
+            document.getElementById('finish-modal').classList.add('hidden');
+        }
+
+        // ==================== HALAMAN HASIL & REKAP ====================
+        function showResults() {
+            closeFinishModal();
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            playSound('finish');
+
+            const correctCount = userAnswers.reduce((acc, ans, idx) => {
+                return acc + (ans === quizData[idx].answer ? 1 : 0);
+            }, 0);
+            const wrongCount = quizData.length - correctCount;
+            const score = Math.round((correctCount / quizData.length) * 100);
+
+            document.getElementById('result-name').textContent = studentName;
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('total-correct').textContent = correctCount;
+            document.getElementById('total-wrong').textContent = wrongCount;
+
+            // Pesan & Emoji Motivasi Berdasarkan Skor
+            const emojiEl = document.getElementById('result-emoji');
+            const msgEl = document.getElementById('result-message');
+            if (score >= 90) {
+                emojiEl.textContent = "🏆";
+                msgEl.textContent = "Luar Biasa! Kamu benar-benar menguasai materi Keluargaku & Budaya Nusantara!";
+            } else if (score >= 75) {
+                emojiEl.textContent = "🌟";
+                msgEl.textContent = "Bagus Sekali! Pemahamanmu sudah sangat baik, terus pertahankan ya!";
+            } else if (score >= 60) {
+                emojiEl.textContent = "👍";
+                msgEl.textContent = "Cukup Baik! Yuk baca kembali pembahasannya agar nilaimu makin sempurna!";
+            } else {
+                emojiEl.textContent = "💪";
+                msgEl.textContent = "Tetap Semangat Belajar! Lihat pembahasan di bawah dan coba ulangi kuisnya ya!";
+            }
+
+            renderReviewList();
+        }
+
+        function toggleReview() {
+            const revSec = document.getElementById('review-section');
+            revSec.classList.toggle('hidden');
+            if (!revSec.classList.contains('hidden')) {
+                revSec.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function renderReviewList() {
+            const list = document.getElementById('review-list');
+            list.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.answer;
+                const userText = userAns !== null ? `${optionColors[userAns].letter}. ${q.options[userAns]}` : "Tidak dijawab";
+                const correctText = `${optionColors[q.answer].letter}. ${q.options[q.answer]}`;
+
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-2xl border-2 ${
+                    isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${q.color}">${q.category}</span>
+                        <span class="text-xs font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                            ${isCorrect ? '✅ Benar' : '❌ Salah'}
+                        </span>
+                    </div>
+                    <p class="font-bold text-slate-800 text-sm sm:text-base mb-2">${idx + 1}. ${q.question}</p>
+                    <div class="text-xs sm:text-sm space-y-1 mb-2">
+                        <div class="${isCorrect ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}">
+                            Jawabanmu: ${userText}
+                        </div>
+                        ${!isCorrect ? `<div class="text-emerald-700 font-bold">Kunci Jawaban: ${correctText}</div>` : ''}
+                    </div>
+                    <div class="text-xs text-slate-600 bg-white/80 p-2.5 rounded-xl border border-slate-200">
+                        <span class="font-bold text-indigo-700">Pembahasan:</span> ${q.explanation}
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function restartQuiz() {
+            currentIdx = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            document.getElementById('review-section').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            playSound('click');
+            renderQuestion();
+        }
+    </script>
+</body>
+</html>
